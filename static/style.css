@@ -1,0 +1,188 @@
+/* --- General Body and Font Styles --- */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #F5F5DC; /* New Theme: Beige background */
+    color: #333;
+    margin: 0;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- Main Container --- */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    background-color: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+/* --- Header Section --- */
+header {
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.header-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    color: #660466; 
+}
+
+.header-icon {
+    width: 40px;
+    height: 40px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+header p {
+    color: #666;
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+}
+
+/* --- Main Content Layout (Two Panels) --- */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+}
+
+.control-panel,
+.visualization-panel {
+    background-color: #FFFFF0; /* New Theme: Ivory, a very light beige */
+    padding: 1.5rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+}
+
+h2 {
+    margin-top: 0;
+    color: #660466; 
+    border-bottom: 2px solid #E9E3F5; /* A very light, complementary purple */
+    padding-bottom: 0.5rem;
+}
+
+/* --- Control Panel & Form Styles --- */
+.file-input-wrapper {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+#file-input {
+    display: none;
+}
+
+#file-label {
+    display: block;
+    padding: 2rem;
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+#file-label:hover {
+    border-color: #660466; /* New Theme: Softer Purple */
+    background-color: #F8F6FC;
+}
+
+#submit-btn {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #fff;
+    background-color: #660466; /* New Theme: Softer Purple */
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+#submit-btn:hover {
+    background-color: #7F5AC4; /* A slightly darker purple for the hover effect */
+}
+
+#submit-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* --- Status Messages --- */
+#status-message {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.status-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.status-error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+.status-loading { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+
+/* --- Visualization Panel Styles --- */
+.process-flow { display: flex; justify-content: space-around; align-items: center; margin-bottom: 1.5rem; }
+.flow-node { padding: 1rem 1.5rem; border: 2px solid #ccc; border-radius: 8px; text-align: center; transition: all 0.5s ease; }
+.flow-node.complete { border-color: #28a745; background-color: #e9f5ec; color: #155724; font-weight: bold; }
+.arrow { font-size: 2rem; color: #ccc; }
+#node-map { display: flex; flex-direction: column; gap: 0.5rem; }
+.mapper-container { display: flex; gap: 0.5rem; justify-content: center; margin-top: 0.5rem; }
+.mapper-worker { background-color: #e0e0e0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem; }
+.flow-node.complete .mapper-worker { background-color: #a3d9b1; }
+
+.stats-container {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #FDF5E6; /* New Theme: Old Lace (a warm, light beige) */
+    border: 1px solid #E0D8B0; /* A desaturated beige border */
+    border-radius: 8px;
+}
+
+.stats-container p { margin: 0.5rem 0; }
+
+/* --- Results Table Section --- */
+.results-section { margin-top: 2rem; display: none; }
+.table-container { max-height: 400px; overflow-y: auto; border: 1px solid #ddd; border-radius: 8px; }
+#results-table { width: 100%; border-collapse: collapse; }
+#results-table th, #results-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #ddd; }
+#results-table th { background-color: #f8f9fa; position: sticky; top: 0; font-weight: bold; }
+#results-table tr:nth-child(even) { background-color: #f9f9f9; }
+
+/* --- Dropdown Menu Styles --- */
+.mode-selector { margin: 1.5rem 0; text-align: left; }
+.mode-selector label { display: block; margin-bottom: 0.5rem; font-weight: bold; color: #555; font-size: 0.9rem; }
+
+.mode-selector select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 1rem;
+    font-family: 'Roboto', sans-serif;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.mode-selector select:focus {
+    outline: none;
+    border-color: #9370DB; /* New Theme: Softer Purple */
+    box-shadow: 0 0 0 3px rgba(147, 112, 219, 0.2); /* Shadow for new purple */
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MapReduce Word Count</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <img src="{{ url_for('static', filename='server-icon.svg') }}" alt="Server Icon" class="header-icon">
+                <h1>MapReduce Word Count Visualization</h1>
+            </div>
+            <p>Upload A .txt File To Count Word Frequencies</p>
+        </header>
+
+        <main class="main-content">
+            <div class="control-panel">
+                <h2>Control Panel</h2>
+                <!-- The form's 'submit' event is now handled by script.js -->
+                <form id="upload-form">
+                    <div class="file-input-wrapper">
+                        <input type="file" id="file-input" name="file" accept=".txt" required>
+                        <label for="file-input" id="file-label">Choose a .txt file...</label>
+                    </div>
+
+                    <!-- === CHANGED SECTION START === -->
+                    <!-- This dropdown menu replaces the two buttons -->
+                    <div class="mode-selector">
+                        <label for="mode-select">Processing Mode:</label>
+                        <select id="mode-select" name="mode">
+                            <option value="/run" selected>In-Memory Parallel</option>
+                            <option value="/run-distributed">Distributed Simulation</option>
+                        </select>
+                    </div>
+                    
+                    <!-- This is the single, correctly styled submit button -->
+                    <button type="submit" id="submit-btn">Process File</button>
+                    <!-- === CHANGED SECTION END === -->
+
+                </form>
+                <div id="status-message"></div>
+            </div>
+
+            <div class="visualization-panel">
+                <h2>Process Visualization</h2>
+                <div class="process-flow">
+                    <div class="flow-node" id="node-input">Input File</div>
+                    <div class="arrow">➜</div>
+                    <div class="flow-node" id="node-map">
+                        <span>Map Phase</span>
+                        <div class="mapper-container" id="mapper-container">
+                            <!-- Worker nodes will be added here by JS -->
+                        </div>
+                    </div>
+                    <div class="arrow">➜</div>
+                    <div class="flow-node" id="node-reduce">Reduce Phase</div>
+                    <div class="arrow">➜</div>
+                    <div class="flow-node" id="node-output">Output</div>
+                </div>
+                 <div class="stats-container" id="stats-container">
+                    <!-- Stats will be populated here -->
+                </div>
+            </div>
+        </main>
+        
+        <section class="results-section" id="results-section">
+            <h2>Results</h2>
+            <div class="table-container">
+                <table id="results-table">
+                    <thead>
+                        <tr>
+                            <th>Word</th>
+                            <th>Count</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-body">
+                        <!-- Results will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
